@@ -36,58 +36,190 @@
       flex-direction: column;
     }
 
-    /* ---------------- LOGIN SCREEN ---------------- */
+    /* ---------------- GLOBAL PAGE LOADER ---------------- */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #172554 0%, #0f172a 60%, #020617 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #38bdf8;
+      border-right-color: #2563eb;
+      animation: spinLoader 0.85s linear infinite;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.45);
+    }
+
+    .loader-text {
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ---------------- ANIMATED NETWORK BACKGROUND ---------------- */
     #login-container {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: radial-gradient(circle at 20% 20%, #172554 0%, #0f172a 45%, #020617 100%);
       padding: 20px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .login-card {
-      background: #ffffff;
-      padding: 40px 30px;
-      border-radius: 16px;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    /* Ambient Glowing Orbs */
+    #login-container::before,
+    #login-container::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    #login-container::before {
+      background: #2563eb;
+      top: -100px;
+      left: -100px;
+    }
+
+    #login-container::after {
+      background: #06b6d4;
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    #network-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 400px;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ---------------- LOGIN SCREEN ---------------- */
+    .login-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 36px 30px 26px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 30px rgba(37, 99, 235, 0.2);
+      width: 100%;
+      max-width: 410px;
       text-align: center;
+      animation: cardFadeIn 0.55s ease-out;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: var(--primary-color);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+    }
+
+    .brand-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
     .login-card .logo-placeholder {
-      width: 70px;
-      height: 70px;
+      width: 68px;
+      height: 68px;
       background: #eff6ff;
       color: var(--primary-color);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
-      margin: 0 auto 20px;
+      font-size: 28px;
+      margin: 0 auto 14px;
     }
 
     .login-card h2 {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 24px;
       font-weight: 700;
     }
 
     .login-card p {
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       font-size: 14px;
     }
 
-    .pin-input-group {
-      margin-bottom: 20px;
+    .pin-input-wrapper {
+      position: relative;
+      margin-bottom: 18px;
     }
 
-    .pin-input-group input {
+    .pin-input-wrapper input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 44px;
       font-size: 20px;
       letter-spacing: 6px;
       text-align: center;
@@ -97,9 +229,37 @@
       transition: all 0.2s;
     }
 
-    .pin-input-group input:focus {
+    .pin-input-wrapper input:focus {
       border-color: var(--primary-color);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .pin-input-wrapper.shake {
+      animation: shakeInput 0.35s ease-in-out;
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .toggle-pin-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .toggle-pin-btn:hover {
+      color: var(--primary-color);
     }
 
     .login-btn {
@@ -112,18 +272,66 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: background-color 0.2s, transform 0.1s;
     }
 
     .login-btn:hover {
       background-color: var(--primary-dark);
     }
 
+    .login-btn:active {
+      transform: scale(0.99);
+    }
+
     .error-msg {
       color: #ef4444;
-      font-size: 14px;
-      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 10px;
       display: none;
+    }
+
+    /* Developer Credit & Version Footer on Login Card */
+    .login-footer-meta {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dev-credit {
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dev-credit i {
+      color: var(--primary-color);
+    }
+
+    .version-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .version-pill {
+      background: #eff6ff;
+      color: var(--primary-color);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
     }
 
     /* ---------------- DASHBOARD APP ---------------- */
@@ -239,6 +447,12 @@
       background: #ffffff;
     }
 
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .toggle-menu-btn {
       display: none;
       background: none;
@@ -253,12 +467,68 @@
       font-weight: 600;
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .refresh-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--primary-color);
+    }
+
     /* Frame / Page Wrapper */
     .iframe-container {
       flex: 1;
       width: 100%;
       height: calc(100vh - 60px);
       position: relative;
+    }
+
+    /* Iframe Loading Overlay */
+    #frame-loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .frame-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #dbeafe;
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spinLoader 0.8s linear infinite;
+    }
+
+    #frame-loader span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     iframe {
@@ -303,6 +573,12 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.06);
     }
 
     .stat-icon {
@@ -370,20 +646,48 @@
 </head>
 <body>
 
+  <!-- 0. GLOBAL PAGE LOADER -->
+  <div id="page-loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Ekushe Network</div>
+  </div>
+
   <!-- 1. LOGIN SCREEN -->
   <div id="login-container">
+    <canvas id="network-canvas"></canvas>
+
     <div class="login-card">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>Ekushe Network</span>
+      </div>
       <div class="logo-placeholder">
         <i class="fa-solid fa-lock"></i>
       </div>
       <h2>System Access</h2>
-      <p>Enter your 5-digit PIN</p>
+      <p>NetGang</p>
       
-      <div class="pin-input-group">
-        <input type="password" id="pin-input" maxlength="5" placeholder="•••••" autofocus>
+      <div class="pin-input-wrapper" id="pin-wrapper">
+        <input type="password" id="pin-input" inputmode="numeric" maxlength="5" placeholder="•••••" autofocus>
+        <button type="button" class="toggle-pin-btn" onclick="togglePinVisibility()" title="Show/Hide PIN">
+          <i class="fa-regular fa-eye" id="pin-eye-icon"></i>
+        </button>
       </div>
       <button type="button" class="login-btn" onclick="handleLogin()">Log In</button>
-      <div id="error-msg" class="error-msg">Incorrect PIN </div>
+      <div id="error-msg" class="error-msg">Incorrect PIN</div>
+
+      <!-- Developer Credit, Version & Today's Date -->
+      <div class="login-footer-meta">
+        <div class="dev-credit">
+          <i class="fa-solid fa-code"></i>
+          <span>© by Freelancer Milon</span>
+        </div>
+        <div class="version-info">
+          <span class="version-pill">v1.01</span>
+          <span>•</span>
+          <span>Last Update: <strong id="last-update-date">22 Nov 2026</strong></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -396,7 +700,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <i class="fa-solid fa-chart-line"></i>
-        <h3>Portal App</h3>
+        <h3>Ekushe Net</h3>
       </div>
       
       <nav class="sidebar-nav">
@@ -449,15 +753,28 @@
     <!-- Main Workspace Area -->
     <main class="main-content">
       <header class="topbar">
-        <button class="toggle-menu-btn" onclick="toggleSidebar()">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-        <div class="topbar-title" id="page-title">Welcome</div>
-        <div></div> <!-- Spacer -->
+        <div class="topbar-left">
+          <button class="toggle-menu-btn" onclick="toggleSidebar()">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-title" id="page-title">Welcome</div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="refresh-btn" id="refresh-frame-btn" onclick="reloadCurrentFrame()" title="Reload Sheet/Form">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Reload</span>
+          </button>
+        </div>
       </header>
 
       <!-- Frame Viewer / Dynamic Content -->
       <div class="iframe-container" id="iframe-container">
+        <!-- Frame Loading Overlay -->
+        <div id="frame-loader">
+          <div class="frame-spinner"></div>
+          <span>Loading workspace...</span>
+        </div>
+
         <!-- Default Content: Home Screen -->
         <div id="home-view" class="welcome-screen">
           <div class="welcome-header">
@@ -501,17 +818,68 @@
       'salary-entry': 'https://docs.google.com/forms/d/e/1FAIpQLSetqVmKcX_FbAHRkKAn8K3Mtcehj25Edo4ZA9M--jjlLz6a4Q/viewform'
     };
 
+    // Set Today's Date automatically
+    (function setLastUpdateDate() {
+      const dateEl = document.getElementById('last-update-date');
+      if (dateEl) {
+        const today = new Date();
+        dateEl.textContent = today.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+    })();
+
+    // Show/Hide Global Loader helper
+    function triggerLoader(duration = 550, callback) {
+      const loader = document.getElementById('page-loader');
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        if (typeof callback === 'function') callback();
+        loader.classList.add('hidden');
+      }, duration);
+    }
+
+    // Hide initial page loader once page finishes loading
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('page-loader').classList.add('hidden');
+      }, 450);
+    });
+
+    // Toggle PIN show/hide
+    function togglePinVisibility() {
+      const pinInput = document.getElementById('pin-input');
+      const eyeIcon = document.getElementById('pin-eye-icon');
+      if (pinInput.type === 'password') {
+        pinInput.type = 'text';
+        eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        pinInput.type = 'password';
+        eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+      pinInput.focus();
+    }
+
     function handleLogin() {
-      const pinInput = document.getElementById('pin-input').value.trim();
+      const pinInput = document.getElementById('pin-input');
+      const pinWrapper = document.getElementById('pin-wrapper');
       const errorMsg = document.getElementById('error-msg');
 
-      if (pinInput === VALID_PIN) {
+      if (pinInput.value.trim() === VALID_PIN) {
+        errorMsg.style.display = 'none';
         sessionStorage.setItem('isLoggedIn', 'true');
-        showDashboard();
+        triggerLoader(550, () => {
+          showDashboard();
+        });
       } else {
         errorMsg.style.display = 'block';
-        document.getElementById('pin-input').value = '';
-        document.getElementById('pin-input').focus();
+        pinWrapper.classList.remove('shake');
+        void pinWrapper.offsetWidth; // trigger reflow for shake animation
+        pinWrapper.classList.add('shake');
+        pinInput.value = '';
+        pinInput.focus();
       }
     }
 
@@ -523,12 +891,16 @@
     });
 
     function logout() {
-      sessionStorage.removeItem('isLoggedIn');
-      document.getElementById('dashboard-app').style.display = 'none';
-      document.getElementById('login-container').style.display = 'flex';
-      document.getElementById('pin-input').value = '';
-      document.getElementById('error-msg').style.display = 'none';
-      document.getElementById('pin-input').focus();
+      triggerLoader(450, () => {
+        sessionStorage.removeItem('isLoggedIn');
+        document.getElementById('dashboard-app').style.display = 'none';
+        document.getElementById('login-container').style.display = 'flex';
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-input').type = 'password';
+        document.getElementById('pin-eye-icon').className = 'fa-regular fa-eye';
+        document.getElementById('error-msg').style.display = 'none';
+        document.getElementById('pin-input').focus();
+      });
     }
 
     function checkAuth() {
@@ -542,29 +914,49 @@
       document.getElementById('dashboard-app').style.display = 'flex';
     }
 
+    const contentFrame = document.getElementById('content-frame');
+    const frameLoader = document.getElementById('frame-loader');
+
+    contentFrame.addEventListener('load', () => {
+      frameLoader.style.display = 'none';
+    });
+
+    function reloadCurrentFrame() {
+      if (contentFrame.style.display === 'block' && contentFrame.src) {
+        frameLoader.style.display = 'flex';
+        contentFrame.src = contentFrame.src;
+      }
+    }
+
     function loadContent(key, element) {
       const navItems = document.querySelectorAll('.nav-item');
       navItems.forEach(item => item.classList.remove('active'));
       if (element) element.classList.add('active');
 
       const homeView = document.getElementById('home-view');
-      const iframe = document.getElementById('content-frame');
       const pageTitle = document.getElementById('page-title');
+      const refreshBtn = document.getElementById('refresh-frame-btn');
 
       if (key === 'home') {
         homeView.style.display = 'block';
-        iframe.style.display = 'none';
-        iframe.src = '';
+        contentFrame.style.display = 'none';
+        frameLoader.style.display = 'none';
+        refreshBtn.style.display = 'none';
+        contentFrame.src = '';
         pageTitle.textContent = 'Welcome';
       } else if (key === 'reports') {
         homeView.style.display = 'none';
-        iframe.style.display = 'none';
+        contentFrame.style.display = 'none';
+        frameLoader.style.display = 'none';
+        refreshBtn.style.display = 'none';
         pageTitle.textContent = 'Reports & Analytics';
         alert('This page is currently empty / open for future upgrades.');
       } else if (links[key]) {
         homeView.style.display = 'none';
-        iframe.style.display = 'block';
-        iframe.src = links[key];
+        contentFrame.style.display = 'block';
+        frameLoader.style.display = 'flex';
+        refreshBtn.style.display = 'inline-flex';
+        contentFrame.src = links[key];
         pageTitle.textContent = element.querySelector('span').textContent;
       }
 
@@ -579,6 +971,101 @@
       sidebar.classList.toggle('open');
       overlay.classList.toggle('active');
     }
+
+    // Interactive Network Mesh Animation for Login Screen
+    (function initNetworkBackground() {
+      const canvas = document.getElementById('network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+      const mouse = { x: null, y: null, radius: 150 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('mouseout', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createParticles();
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.floor((width * height) / 14000), 95);
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: (Math.random() - 0.5) * 0.65,
+            size: Math.random() * 2.2 + 1.2
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Draw node
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(96, 165, 250, 0.85)';
+          ctx.fill();
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 135) * 0.35})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          // Connect to cursor
+          if (mouse.x !== null && mouse.y !== null) {
+            const mdx = p.x - mouse.x;
+            const mdy = p.y - mouse.y;
+            const mDist = Math.hypot(mdx, mdy);
+            if (mDist < mouse.radius) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - mDist / mouse.radius) * 0.6})`;
+              ctx.lineWidth = 1.2;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
 
     // Run auth check on initial page load
     checkAuth();
